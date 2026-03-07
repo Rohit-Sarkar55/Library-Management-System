@@ -54,4 +54,14 @@ public class Book {
     public void setAvailable(boolean available) {
         this.available = available;
     }
+
+    @Override
+    public String toString() {
+        return '{'+
+                "title='" + title + '\'' +
+                ", author='" + author + '\'' +
+
+                ", publicationYear=" + publicationYear +
+                '}';
+    }
 }

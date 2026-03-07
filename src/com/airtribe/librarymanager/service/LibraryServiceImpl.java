@@ -9,6 +9,7 @@ import com.airtribe.librarymanager.exception.LibraryException;
 import com.airtribe.librarymanager.exception.PatronNotFoundException;
 import com.airtribe.librarymanager.repository.BookRepository;
 import com.airtribe.librarymanager.repository.PatronRepository;
+import com.airtribe.librarymanager.repository.ReservationManager;
 
 import java.util.logging.Logger;
 
@@ -19,10 +20,12 @@ public class LibraryServiceImpl implements LibraryService{
 
     private BookRepository bookRepository;
     private PatronRepository patronRepository;
+    private ReservationManager reservationManager;
 
-    public LibraryServiceImpl(BookRepository bookRepository, PatronRepository patronRepository) {
+    public LibraryServiceImpl(BookRepository bookRepository, PatronRepository patronRepository, ReservationManager reservationManager) {
         this.bookRepository = bookRepository;
         this.patronRepository = patronRepository;
+        this.reservationManager = reservationManager;
     }
 
     @Override
@@ -56,6 +59,7 @@ public class LibraryServiceImpl implements LibraryService{
         }
         book.setAvailable(true);
         patron.returnBook(book);
-        logger.info("Book : " + book.getTitle() + "returned by : " +patron.getName());
+        reservationManager.notifyObservers(book.getIsbn());
+        logger.info("Book : " + book.getTitle() + " returned by : " +patron.getName());
     }
 }

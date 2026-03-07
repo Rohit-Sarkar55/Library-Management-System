@@ -44,4 +44,8 @@ public class BookRepository {
         });
         return result;
     }
+
+    public List<Book> getAllBooks(){
+        return books.values().stream().toList();
+    }
 }
